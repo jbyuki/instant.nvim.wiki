@@ -1,6 +1,3 @@
-Design Document
-===============
-
 instant.nvim is a collaborative text editing plugin for Neovim. It should allow multiple users to edit the same document at the same time remotely. The plugin infrastructure should simple. Installing third-party tools should be avoided when possible to provide the best setup experience.
 
 Plugin
