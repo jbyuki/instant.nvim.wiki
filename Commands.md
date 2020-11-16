@@ -2,16 +2,68 @@ This is a list of commands defined by the instant.nvim plugin.
 
 ### `InstantStartSingle [host] [port (default: 80)]`
 
-This command is used to share the current buffer only. It is convenient for single file sharing as it does not require any settings.
+This command will initiate a buffer share. Only the **current buffer** is shared. 
+
+**Parameters**:
+* Host: direct IP address or URL
+* Port: server port
+
+**Possible errors**:
+* Server is already busy: Try `InstantJoinSingle`
+* ERRCONNREFUSED: The connection could not be established, verify host and port
 
 ### `InstantJoinSingle [host] [port (default: 80)]`
 
-Joins a server where a `InstantStartSingle` was initiated. Overwrites the current buffer with the shared content.
+Join a server where one client has already issued a `InstantStartSingle`.
+The current buffer will be overwritten with the shared content.
 
-### `InstantStopSingle`
+**Parameters**:
+* Host: direct IP address or URL
+* Port: server port
 
-Interrupts the connection to the server. It also detaches instant.nvim from the buffer. This command is automatically called on exit.
+**Possible errors**:
+* Tried to join an empty server: Try `InstantStartSingle`.
+* ERRCONNREFUSED: The connection could not be established, verify host and port
+* Share mode client server mismatch: A session share was initiated, try `InstantJoinSession`.
+
+### `InstantStop`
+
+This command stops the client communication with the server.
+
+**Note**: It can be used to stop a single buffer share (`InstantStartSingle`) or session share (`InstantStartSession`).
+
+### `InstantStartSession [host] [port (default: 80)]`
+
+The command initiates a session share. **All opened buffers** will be shared with other clients.
+
+**Parameters**:
+* Host: direct IP address or URL
+* Port: server port
+
+**Possible errors**:
+* Server is already busy: Try `InstantJoinSession`
+* ERRCONNREFUSED: The connection could not be established, verify host and port
+
+**Note**: Special buffers (for ex. terminal) are not shared.
+
+**Note**: When a file is opened, or a new buffer is created, it will automatically send the content to other clients and will be synced.
+
+### `InstantJoinSession [host] [port (default: 80)]`
+
+This command will join a session share. New buffers are created for the shared content.
+
+**Parameters**:
+* Host: direct IP address or URL
+* Port: server port
+
+**Possible errors**:
+* Tried to join an empty server: Try `InstantStartSession`.
+* ERRCONNREFUSED: The connection could not be established, verify host and port
+* Share mode client server mismatch: A single buffer share was initiated, try `InstantJoinSingle`.
 
 ### `InstantStatus`
 
-Shows the current connection status. In case the client is connected, it shows how many clients are connected on the server.
+This command shows the current connection status.
+
+
+
