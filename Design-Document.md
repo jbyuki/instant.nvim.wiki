@@ -9,7 +9,7 @@ Plugin
 Architecture
 ------------
 
-[architecture.png](https://postimg.cc/SJrB19CC)
+![architecture.png](https://i.postimg.cc/52df0qt7/architecture.png)
 
 * Updates in the buffer are retrieved using `vim.loop.nvim_buf_attach`
 * vim.loop has bindings to libuv which allow tcp networking. Websocket is built on top which allow bidirectional communication between the client and server
