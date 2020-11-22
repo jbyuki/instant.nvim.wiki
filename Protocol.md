@@ -40,37 +40,37 @@ All messages are encoded in JSON.
 The `info` message by the client when it first connects.
 
 ```javascript
-{
+[
         MSG_INFO, // message type [integer]
         session_share, // client request session share? [boolean]
         username, // client name [boolean]
-}
+]
 ```
 
 The `available` message sent by the server in response to the client.
 
 ```javascript
-{
+[
         MSG_AVAILABLE, // message type [integer]
         is_first, // first client to connect to the server? [boolean]
         client_id, // unique client id assigned by the server [integer]
         session_share, // server in session share mode? [boolean]
         
-}
+]
 ```
 
 The `request` message. This is sent when a client **joins** a server. It asks
 for current data. The server relays this message to an already connected client.
 
 ```javascript
-{
+[
         MSG_REQUEST, // message type [integer]
-}
+]
 ```
 
 The `initial` message sent by a client to set the initial data in buffers.
 ```javascript
-{
+[
 	MSG_INITIAL, // message type [integer]
         buffer_name, // [string]
         [ 
@@ -80,12 +80,12 @@ The `initial` message sent by a client to set the initial data in buffers.
         
         pids, // list of pids of the initial content [integer[]]
         content, // list of lines with the initial content [string[]]
-}
+]
 ```
 
 The `text` message. It describes individual character operation.
 ```javascript
-{
+[
 	MSG_TEXT, // message type [integer]
         op, // text character operation [operation]
         [ 
@@ -93,40 +93,40 @@ The `text` message. It describes individual character operation.
              client_id // client id [integer]
         ],  // buffer unique identifier 
         client_id, // client id of sender [integer]
-}
+]
 ```
 
 An `operation` can be an character **insert** operation.
 
 ```javascript
-{
+[
 	OP_INS, // operation type [integer]
         c, // character to insert [string]
         before_pid, // pid of character before [pid]
 	new_pid, // pid of inserted character [pid]
-}
+]
 ```
 
 An `operation` can be an character **delete** operation.
 
 ```javascript
-{
+[
 	OP_DEL, // operation type [integer]
         del_pid, // pid of character to delete [pid]
-}
+]
 ```
 
 The `status` message sent by the client.
 ```javascript
-{
+[
 	MSG_STATUS, // message type [integer]
-}
+]
 ```
 
 The `status` message sent back by the server.
 ```javascript
-{
+[
 	MSG_STATUS, // message type [integer]
         num_clients, // number of connected clients [integer]
-}
+]
 ```
