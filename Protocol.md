@@ -130,3 +130,20 @@ The `status` message sent back by the server.
         num_clients, // number of connected clients [integer]
 ]
 ```
+
+The `connect` message sent when a client connects.
+```javascript
+[
+	MSG_CONNECT, // message type [integer]
+	client_id, // id of newly connected client [integer]
+	username, // username of newly connected client [string] 
+]
+```
+
+The `disconnect` message sent when a client disconnects.
+```javascript
+[
+	MSG_DISCONNECT, // message type [integer]
+	client_id, // id of the disconnected client [integer]  
+]
+```
