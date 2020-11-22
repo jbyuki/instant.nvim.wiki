@@ -7,18 +7,20 @@ The protocol is as follows:
 
 * The first client connects to the server via `InstantStartSingle`
     * Websocket handshake
-	* Send an `available` message from client
-	* The server responds if server is available or not
-		* If not available: close client with error
-		* If available, everything OK
+	* Send an `info` message from client
+	* The server responds with `available` message
+		* The client check if `is_first` is **true**
+		* The client check if `session_share` mode matches
 
 * A second client connects to the server via `InstantJoinSingle`
     * Websocket handshake
-	* Send an `available` message from client
-		* If available: close client with error
-	* If not available send `request` message from client
+	* Send an `info` message from client
+		* The client check if `is_first` is **false**
+		* The client check if `session_share` mode matches
+	* The client sends a `request` message
 	* Server sends the request to another already connected client
 	* Client responds with `initial` message which contains the whole content
+		* If several buffer are shared, `initial` messages are sent individually
 	* Server broadcasts to clients
 	* Client receives `initial` message and sets the buffer content
 		* Note: other clients also receives it but discards it
@@ -26,9 +28,8 @@ The protocol is as follows:
 * During text edit:
 	* Client send `text` message with edits
 	* Server broadcast to other clients
-	* Client receive the edit
-		* If the edit is in a open buffer apply the edit
-		* Otherwise queue up the edit and apply it eventually
+	* Client receive the edit and apply it to its content
+		* Note: No text is stored on the server. The server only acts as a broadcast
 
 
 Messages
@@ -36,57 +37,96 @@ Messages
 
 All messages are encoded in JSON.
 
-The `available` message
+The `info` message by the client when it first connects.
 
 ```javascript
 {
-	type: "available"
+        MSG_INFO, // message type [integer]
+        session_share, // client request session share? [boolean]
+        username, // client name [boolean]
 }
 ```
 
-The `response` message sent by the server when an `available` message is received
+The `available` message sent by the server in response to the client.
 
 ```javascript
 {
-	type: "response",
-	is_first: boolean,
-	client_id: integer
+        MSG_AVAILABLE, // message type [integer]
+        is_first, // first client to connect to the server? [boolean]
+        client_id, // unique client id assigned by the server [integer]
+        session_share, // server in session share mode? [boolean]
+        
 }
 ```
 
-The `request` message
+The `request` message. This is sent when a client **joins** a server. It asks
+for current data. The server relays this message to an already connected client.
+
 ```javascript
 {
-	type: "request"
+        MSG_REQUEST, // message type [integer]
 }
 ```
 
-The `initial` message
+The `initial` message sent by a client to set the initial data in buffers.
 ```javascript
 {
-	type: "initial",
-	contents : {
-		filename : string,
-		text : string
-	}
+	MSG_INITIAL, // message type [integer]
+        buffer_name, // [string]
+        [ 
+             bufnr, // buffer number in creator client [integer]
+             client_id // client id [integer]
+        ],  // buffer unique identifier 
+        
+        pids, // list of pids of the initial content [integer[]]
+        content, // list of lines with the initial content [string[]]
 }
 ```
 
-The `text` message. start and end designates the first and last lines where the edit takes place.
+The `text` message. It describes individual character operation.
 ```javascript
 {
-	type: "text",
-
-	ops: [
-		[ "ins", char, pid, pid ] |
-		[ "del", pid ]
-	],
-
-	author: string,
+	MSG_TEXT, // message type [integer]
+        op, // text character operation [operation]
+        [ 
+             bufnr, // buffer number in creator client [integer]
+             client_id // client id [integer]
+        ],  // buffer unique identifier 
+        client_id, // client id of sender [integer]
 }
 ```
 
-The ins operation contains the newly inserted character as well, as the unique ID of the preceding
-char and the new char.
+An `operation` can be an character **insert** operation.
 
-The del operation contains the pid of the deleted char.
+```javascript
+{
+	OP_INS, // operation type [integer]
+        c, // character to insert [string]
+        before_pid, // pid of character before [pid]
+	new_pid, // pid of inserted character [pid]
+}
+```
+
+An `operation` can be an character **delete** operation.
+
+```javascript
+{
+	OP_DEL, // operation type [integer]
+        del_pid, // pid of character to delete [pid]
+}
+```
+
+The `status` message sent by the client.
+```javascript
+{
+	MSG_STATUS, // message type [integer]
+}
+```
+
+The `status` message sent back by the server.
+```javascript
+{
+	MSG_STATUS, // message type [integer]
+        num_clients, // number of connected clients [integer]
+}
+```
