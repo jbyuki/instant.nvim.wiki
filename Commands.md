@@ -65,5 +65,12 @@ This command will join a session share. New buffers are created for the shared c
 
 This command shows the current connection status.
 
+### `InstantFollow [username]`
+
+This command will enable follow on a user.
+
+### `InstantStopFollow`
+
+This command will disable any follow.
 
 
