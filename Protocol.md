@@ -116,21 +116,6 @@ An `operation` can be an character **delete** operation.
 ]
 ```
 
-The `status` message sent by the client.
-```javascript
-[
-	MSG_STATUS, // message type [integer]
-]
-```
-
-The `status` message sent back by the server.
-```javascript
-[
-	MSG_STATUS, // message type [integer]
-        num_clients, // number of connected clients [integer]
-]
-```
-
 The `connect` message sent when a client connects.
 ```javascript
 [
