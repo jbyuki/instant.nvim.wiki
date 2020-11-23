@@ -76,4 +76,10 @@ This command will enable follow on a user.
 
 This command will disable any follow.
 
+### `InstantOpenAll`
 
+This command will open all the files located in the **current directory**. It is useful for sharing the whole directory in session share.
+
+### `InstantSaveAll`
+
+This command will save all opened buffers. Use `InstantSaveAll!` to overwrite existing files.
