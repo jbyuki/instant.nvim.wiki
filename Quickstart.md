@@ -25,7 +25,7 @@ Plug 'jbyuki/instant.nvim'
 
 ### Configuration
 
-Before using the plugin make sure to define a username for instant.nvim. This can be done by appending the following to your .vimrc:
+Before using the plugin make sure to define a username for instant.nvim. This can be done by appending the following to your init.vim:
 
 ```
 let g:instant_username = "USERNAME"
