@@ -43,7 +43,7 @@ As instant.nvim is just a plugin, it doesn't provide the facilities to host a se
 
 In order to start collaborating you will need to use a third-party service to host the server. Ideally you own already a server.
 
-However if it's just to test the plugin, you can start the server **locally**. Alternatively, if you really want to test the plugin with a peer quickly, there is a publicly accessible **test server** on heroku. See below for more details.
+However if it's just to test the plugin, you can start the server **locally**.
 
 ### Start the server locally
 
@@ -92,26 +92,6 @@ Open another instance of Neovim and run the follow ex-command:
 ```
 
 If it succeed, a `connected!` message should appear. You can now start typing some text and see the text edits reflected on the other client :)
-
-### Connect to the test server
-
-To test remote access, there is a publicly available test server hosted on heroku. This means **anyone** can access it. Please be cautious when connecting. There is no risk but please be aware of that.
-
-To connect to the remote server, type this command:
-
-```
-:InstantStartSingle livevim.herokuapp.com
-```
-
-or
-
-```
-:InstantJoinSingle livevim.herokuapp.com
-```
-
-if a user is already connected.
-
-It's possible to check the current state of the server at [https://livevim.herokuapp.com/](https://livevim.herokuapp.com/)
 
 ## Go further
 
