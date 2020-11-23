@@ -69,6 +69,9 @@ This command shows the current connection status.
 
 This command will enable follow on a user.
 
+**Parameters**:
+* username
+
 ### `InstantStopFollow`
 
 This command will disable any follow.
