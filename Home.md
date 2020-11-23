@@ -1,5 +1,3 @@
 # instant.nvim
 
-* [[Design Document]]
-* [[Protocol]]
-* [[Commands]]
+In construction...
