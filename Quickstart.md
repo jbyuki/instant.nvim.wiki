@@ -95,4 +95,5 @@ If it succeed, a `connected!` message should appear. You can now start typing so
 
 ## Go further
 
-To explore the commands: [Commands](https://github.com/jbyuki/instant.nvim/wiki/Commands)
+* To explore the commands: [Commands](https://github.com/jbyuki/instant.nvim/wiki/Commands)
+* [Deploy a server](https://github.com/jbyuki/instant.nvim/wiki/Deploy-a-server)
