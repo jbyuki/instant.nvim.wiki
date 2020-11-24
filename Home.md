@@ -1,3 +1,3 @@
 # instant.nvim
 
-In construction...
+Welcome to the instant.nvim wiki!
