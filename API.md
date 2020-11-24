@@ -13,7 +13,7 @@ local attach_id = require("instant").attach {
 	end,
 	
 	on_disconnect = function()
-		-- called when the connection is disconnected with the server
+		-- called when the connection is closed
 	end,
 	
 	on_clientconnected = function(user)
