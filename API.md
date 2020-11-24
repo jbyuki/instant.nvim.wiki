@@ -46,8 +46,8 @@ Additionally these functions are provided to get informations about the connecti
 local connected = require("instant").get_connected_list()
 
 -- get a list of connected buffers (local)
-local connected = require("instant").get_connected_buf_list()
+local bufs = require("instant").get_connected_buf_list()
 
 -- send custom to all clients
-local connected = require("instant").send_data(data)
+require("instant").send_data(data)
 ```
