@@ -7,7 +7,7 @@ Its main purpose is:
 * Send/Receive custom data
 
 ```lua
-require("instant").attach {
+local attach_id = require("instant").attach {
 	on_connect = function()
 		-- called when the connection is established with the server
 	end,
@@ -35,6 +35,8 @@ require("instant").attach {
 		-- line: line number which is afftected, zero-based
 	end,
 }
+
+require("instant").detach(attach_id)
 ```
 
 Additionally these functions are provided to get informations about the connection status:
