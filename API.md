@@ -32,7 +32,7 @@ require("instant").attach {
 		-- called when text edits are made by other clients
 		-- user: modifying client name
 		-- buf: buffer number which is afftected (local)
-		-- buf: line number which is afftected, zero-based
+		-- line: line number which is afftected, zero-based
 	end,
 }
 ```
