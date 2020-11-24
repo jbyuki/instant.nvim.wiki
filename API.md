@@ -28,9 +28,9 @@ require("instant").attach {
 		-- called when custom data is received
 	end,
 	
-	on_change = function(aut, buf, line)
+	on_change = function(user, buf, line)
 		-- called when text edits are made by other clients
-		-- aut: modifying client name
+		-- user: modifying client name
 		-- buf: buffer number which is afftected (local)
 		-- buf: line number which is afftected, zero-based
 	end,
