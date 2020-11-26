@@ -12,7 +12,7 @@ Some links are provided to get you started in the deployment process. This is me
 
 The server files to deploy are provided in [server/](https://github.com/jbyuki/instant.nvim/tree/master/server)
 
-Please make to change to host address so that the webapp is visible to the external connections. The host should be `0.0.0.0` in [ws_server.js](https://github.com/jbyuki/instant.nvim/blob/master/server/ws_server.js).
+Please make sure to change to host address so that the webapp is visible to the external connections. The host should be `0.0.0.0` in [ws_server.js](https://github.com/jbyuki/instant.nvim/blob/master/server/ws_server.js).
 
 ```
 const host = "0.0.0.0";
