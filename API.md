@@ -48,6 +48,6 @@ local connected = require("instant").get_connected_list()
 -- get a list of connected buffers (local)
 local bufs = require("instant").get_connected_buf_list()
 
--- send custom to all clients
+-- send custom data to all clients
 require("instant").send_data(data)
 ```
