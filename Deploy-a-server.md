@@ -6,7 +6,7 @@ Some possible ways are:
 
 * Launch on localhost and serve it with a **reverse proxy**.
 
-Some links are provided to get you started in the deployment process. This is meant for those with little or no experience in web application deployement.
+Some links are provided to get you started in the deployment process.
 
 ### Server files
 
