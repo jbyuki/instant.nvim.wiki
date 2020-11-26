@@ -83,3 +83,18 @@ This command will open all the files located in the **current directory**. It is
 ### `InstantSaveAll`
 
 This command will save all opened buffers. Use `InstantSaveAll!` to overwrite existing files.
+
+### `InstantStartServer [host (default: 127.0.0.1)] [port (default: 8080)]`
+
+Start a server in the Neovim client. The server can be joined from the same client.
+
+**Parameters**:
+* Host: direct IP address or URL
+* Port: server port
+
+**Possible errors**:
+* ERRADDRINUSE: The port is already used by a different process. Make sure the port is free and restart.
+
+### `InstantStopServer`
+
+The command kills the server as well as any connections still active.
