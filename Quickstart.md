@@ -1,8 +1,3 @@
-instant.nvim is still in a early stage. However it can installed
-and should work for simple usage scenarios.
-
-This quickstart will guide you through the steps to test instant.nvim on your machine.
-
 ## Requirements
 
 Neovim 0.4.x at least ( 0.5 is preferred )
