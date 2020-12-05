@@ -20,6 +20,6 @@ const host = "0.0.0.0";
 
 ### Links
 
-* [Getting Started on Heroku with Node.js](https://devcenter.heroku.com/articles/getting-started-with-nodejs#set-up)
+* [Getting Started on Heroku with Node.js](https://devcenter.heroku.com/articles/getting-started-with-nodejs)
 
 * [Expose a local web server to the internet](https://ngrok.com/docs#getting-started-expose)
