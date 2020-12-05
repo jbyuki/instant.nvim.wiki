@@ -111,7 +111,7 @@ An `operation` can be an character **delete** operation.
 ```javascript
 [
 	OP_DEL, // operation type [integer]
-        c, // character to insert [string]
+        c, // character to delete [string]
         del_pid, // pid of character to delete [pid]
 ]
 ```
