@@ -102,7 +102,6 @@ An `operation` can be an character **insert** operation.
 [
 	OP_INS, // operation type [integer]
         c, // character to insert [string]
-        before_pid, // pid of character before [pid]
 	new_pid, // pid of inserted character [pid]
 ]
 ```
@@ -112,9 +111,11 @@ An `operation` can be an character **delete** operation.
 ```javascript
 [
 	OP_DEL, // operation type [integer]
+        c, // character to insert [string]
         del_pid, // pid of character to delete [pid]
 ]
 ```
+**Note:** The character to delete must not be explicitly told normally but it's convenient for the undo/redo implementation.
 
 The `connect` message sent when a client connects.
 ```javascript
