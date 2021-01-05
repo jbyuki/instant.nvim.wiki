@@ -44,10 +44,10 @@ ngrok version 2.3.35
 
 ### Launch Server
 
-Start the builtin server with:
+Start the builtin server in an instance of Neovim with:
 
 ```
-InstantStartServer
+:InstantStartServer
 ```
 
 It should start on port **8080** by default.
@@ -55,7 +55,7 @@ It should start on port **8080** by default.
 Join with a client in the running instance with:
 
 ```
-InstantStartSingle 127.0.0.1 8080
+:InstantStartSingle 127.0.0.1 8080
 ```
 
 ### Expose Server
@@ -80,7 +80,7 @@ The last step is to connect with the other client.
 Send the URL to your remote peer and he should be able to connect with:
 
 ```
-InstantJoinSingle 3ecd8c1b5a81.ngrok.io
+:InstantJoinSingle 3ecd8c1b5a81.ngrok.io
 ```
 
 The host name should **not contain** the protocol prefix (without http://).
