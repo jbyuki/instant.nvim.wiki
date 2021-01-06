@@ -71,7 +71,7 @@ Where the correct port is specified (8080 if it was launched on default settings
 ngrok will respond with the url of the proxy and other informations. The URL has the form:
 
 ```
-http://3ecd8c1b5a81.ngrok.io
+http://2ecd8a3e5a81.ngrok.io
 ```
 
 ### Connect Remote Client
@@ -80,7 +80,7 @@ The last step is to connect with the other client.
 Send the URL to your remote peer and he should be able to connect with:
 
 ```
-:InstantJoinSingle 3ecd8c1b5a81.ngrok.io
+:InstantJoinSingle 2ecd8a3e5a81.ngrok.io
 ```
 
 The host name should **not contain** the protocol prefix (without http://).
