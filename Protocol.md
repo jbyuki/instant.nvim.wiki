@@ -137,7 +137,7 @@ The `disconnect` message sent when a client disconnects.
 The `data` message sent by a client. It can contain any data.
 ```javascript
 [
-  MSG_DATA, // message type [integer]
+	MSG_DATA, // message type [integer]
 	data,
 ]
 ```
