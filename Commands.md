@@ -98,3 +98,13 @@ Start a server in the Neovim client. The server can be joined from the same clie
 ### `InstantStopServer`
 
 The command kills the server as well as any connections still active.
+
+### `InstantMark`
+
+The command visually mark the region selected in visual mode. It sends the marked region to other connected clients. 
+In follow mode, this will bring any following users to the marked region.
+`InstantMark` should be invoked in visual mode, but **should not** pass the range.
+
+### `InstantMarkClear`
+
+The command clears any marked region. It does not affect the marked regions in other clients. 
