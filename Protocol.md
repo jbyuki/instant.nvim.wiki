@@ -146,11 +146,11 @@ The `mark` message sent by a client to visually mark a text region.
 ```javascript
 [
 	MSG_MARK, // message type [integer]
-  client_id, // client id of sender [integer]
-  [ 
-    bufnr, // buffer number in creator client [integer]
-    client_id // client id [integer]
-  ],  // buffer unique identifier 
+	client_id, // client id of sender [integer]
+	[ 
+             bufnr, // buffer number in creator client [integer]
+             client_id // client id [integer]
+	],  // buffer unique identifier 
 	spid, // pid of first character [pid]
 	epid, // pid of last character [pid]
 ]
