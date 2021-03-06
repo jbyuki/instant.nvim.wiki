@@ -133,3 +133,25 @@ The `disconnect` message sent when a client disconnects.
 	client_id, // id of the disconnected client [integer]  
 ]
 ```
+
+The `data` message sent by a client. It can contain any data.
+```javascript
+[
+  MSG_DATA, // message type [integer]
+	data,
+]
+```
+
+The `mark` message sent by a client to visually mark a text region.
+```javascript
+[
+	MSG_MARK, // message type [integer]
+  client_id, // client id of sender [integer]
+  [ 
+    bufnr, // buffer number in creator client [integer]
+    client_id // client id [integer]
+  ],  // buffer unique identifier 
+	spid, // pid of first character [pid]
+	epid, // pid of last character [pid]
+]
+```
